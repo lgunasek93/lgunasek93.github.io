@@ -1,0 +1,34 @@
+{
+  "username": "lgunasek93",
+  "name": "",
+  "tagline": "",
+  "extraCommitEmails": [],
+  "includeForks": false,
+  "hideRepos": [],
+  "categories": {
+    "iPhone apps": ["ios", "iphone", "swiftui", "swift"],
+    "Web": ["web", "website", "webapp", "react", "nextjs"],
+    "Data and AI": ["data", "ai", "machine-learning", "finance"],
+    "Tools and scripts": ["tool", "cli", "automation", "script"]
+  },
+  "categoryByLanguage": {
+    "Swift": "iPhone apps",
+    "HTML": "Web",
+    "CSS": "Web",
+    "JavaScript": "Web",
+    "TypeScript": "Web",
+    "Jupyter Notebook": "Data and AI",
+    "R": "Data and AI",
+    "Python": "Tools and scripts",
+    "Shell": "Tools and scripts"
+  },
+  "projects": {
+    "example-repo-name": {
+      "title": "A nicer title",
+      "description": "Replaces the description from GitHub",
+      "category": "Web",
+      "demo": "https://example.com"
+    }
+  },
+  "ignorePaths": []
+}

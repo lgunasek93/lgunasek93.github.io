@@ -1,0 +1,62 @@
+@font-face { font-family: "Familjen Grotesk"; src: url(font.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --surface: #fff; --ink: #191919; --quiet: #5f5f5f; --rule: #dcdcdc;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s0: #a6a6a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919; --ink: #efefef; --quiet: #a8a8a8; --rule: #3a3a3a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s0: #757575;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 1.0625rem/1.5 "Familjen Grotesk", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--s1); outline-offset: 3px; }
+h1, h2, h3, p, ul, dl { margin: 0; }
+.wrap { padding-inline: clamp(1.25rem, 5vw, 5rem); }
+.notice { padding: 20vh 1.25rem; max-width: 36rem; margin: auto; }
+
+header { padding-block: clamp(2.5rem, 8vh, 6rem) 2.5rem; }
+h1 { font-size: clamp(2.75rem, 10vw, 8.5rem); font-weight: 700; line-height: .95; letter-spacing: -.045em; overflow-wrap: anywhere; }
+header p { max-width: 38rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.4; }
+header p + p { margin-top: .6rem; }
+
+/* The band: every line of code on the page, edge to edge */
+.band { display: flex; gap: 2px; height: clamp(7rem, 22vh, 13rem); }
+.band span, .strip span { min-width: 3px; background: var(--c); }
+.dim { opacity: .18; }
+.legend { list-style: none; padding-block: 1rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.legend button { font: inherit; color: inherit; background: none; border: 0; padding: .45rem 0; cursor: pointer; display: flex; align-items: baseline; gap: .5rem; text-align: left; border-bottom: 2px solid transparent; }
+.legend button:hover, .legend button[aria-pressed=true] { border-color: var(--ink); }
+.key { width: .8rem; height: .8rem; background: var(--c); flex: none; }
+.legend b { font-size: 1.35rem; font-weight: 700; }
+.note { color: var(--quiet); font-size: .95rem; max-width: 42rem; margin-top: 1rem; }
+
+section { padding-block: 4rem 0; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; margin-bottom: 1.25rem; }
+.project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: .75rem 3rem; padding-block: 1.4rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.project p { max-width: 34rem; margin-top: .3rem; }
+.strip { display: flex; gap: 2px; height: 1rem; margin-top: .35rem; }
+.strip span:last-child { border-radius: 0 4px 4px 0; }
+.meta { color: var(--quiet); font-size: .95rem; }
+
+.months { display: flex; align-items: flex-end; gap: 2px; height: 9rem; border-bottom: 1px solid var(--rule); }
+.months span { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.months i { width: 100%; max-width: 24px; margin-inline: auto; background: var(--s1); border-radius: 4px 4px 0 0; }
+.months span:hover i { opacity: .7; }
+.ends { display: flex; justify-content: space-between; color: var(--quiet); font-size: .95rem; margin-top: .4rem; }
+details { margin-top: 1.25rem; }
+summary { cursor: pointer; width: fit-content; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; margin-top: .75rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .35rem 1.5rem .35rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+th:first-child { text-align: left; }
+thead th { font-weight: 700; }
+footer { padding-block: 5rem 3rem; color: var(--quiet); font-size: .95rem; }
+#tip { position: fixed; z-index: 2; pointer-events: none; background: var(--ink); color: var(--surface); padding: .35rem .65rem; border-radius: 4px; font-size: .95rem; max-width: 16rem; }
+@media (max-width: 44rem) { .project { grid-template-columns: 1fr; } }
