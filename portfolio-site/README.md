@@ -21,10 +21,31 @@ Edit `config.json`. Saving to `main` republishes the site.
 | `categories` | Category names and the GitHub repo topics that put a project in each |
 | `categoryByLanguage` | Category for repos with no matching topic, by main language |
 | `projects` | Title, description, category, demo link, credit line or images for one repo, by repo name. Put image files in `site/images` |
+| `privateProjects` | Projects to show without their code. See below |
 | `hideRepos` | Repo names to leave out |
 | `extraCommitEmails` | Other emails whose commits are yours. These are visible in a public repo |
 | `includeForks` | Set to `true` to include forked repos |
 | `ignorePaths` | Extra file paths to skip, as regular expressions |
+
+## Show a project but keep its code private
+
+Add an entry to `privateProjects` in `config.json`. The site shows only what you write there, and never reads the private repo.
+
+```json
+"privateProjects": [
+  {
+    "title": "My app",
+    "description": "What it does and how it works.",
+    "category": "iPhone apps",
+    "last": "2026-12-29",
+    "layout": "phone",
+    "languages": { "Swift": 12000 },
+    "images": [{ "src": "images/my-app-1.webp", "alt": "Home screen" }]
+  }
+]
+```
+
+Only `title` is required. Use `"layout": "phone"` for tall screenshots. `languages` adds line counts to the totals; leave it out to keep them off the site. Images and text in this repo are public even when the project's code is not.
 
 ## Write a blog post
 

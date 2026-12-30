@@ -127,3 +127,8 @@ header:has(.tabs) { padding-top: 1.5rem; }
 @media (max-width: 44rem) { .posts li { grid-template-columns: 1fr; } .posts .meta { padding: 0; } }
 .posts li:last-child { border-bottom: 0; }
 .prose :is(th, td):not([align]) { text-align: left; }
+
+/* Phone screenshots and private projects */
+.phones { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; }
+.phones img { flex: 0 0 calc((100% - 2rem) / 3); min-width: 9.5rem; width: 0; height: auto; align-self: flex-start; border: 1px solid var(--rule); border-radius: 1.4rem; scroll-snap-align: start; }
+.private { color: var(--quiet); font-weight: 400; }

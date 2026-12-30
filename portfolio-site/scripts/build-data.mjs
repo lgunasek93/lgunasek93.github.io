@@ -145,10 +145,21 @@ for (const repo of repos) {
   projects.push({
     title: custom.title || repo.name, url: repo.html_url, demo: custom.demo || repo.homepage || "",
     description: custom.description || repo.description || "", stars: repo.stargazers_count || 0,
-    credit: custom.credit || "", images: custom.images || [],
+    credit: custom.credit || "", images: custom.images || [], layout: custom.layout || "",
     category: categoryOf(repo, languages), commits, last, languages,
   });
   console.log(`${repo.name}: ${commits} of your commits, ${Object.values(languages).reduce((a, b) => a + b, 0)} lines`);
+}
+
+// Projects whose code stays private. Everything shown comes from config.json; GitHub is never asked about them.
+for (const p of config.privateProjects || []) {
+  if (!p.title) throw new Error("Every entry in privateProjects in config.json needs a title.");
+  projects.push({
+    title: p.title, private: true, url: "", demo: p.demo || "", description: p.description || "", stars: 0,
+    credit: p.credit || "", images: p.images || [], layout: p.layout || "", category: p.category || "Other projects",
+    commits: 0, last: p.last || null, languages: p.languages || {},
+  });
+  console.log(`${p.title}: private, shown from config.json`);
 }
 
 const data = {

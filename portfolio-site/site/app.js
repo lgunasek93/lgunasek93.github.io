@@ -77,7 +77,7 @@ function render(data) {
     el("a", { class: "profile", href: safe(data.url) || `https://github.com/${data.username}` }, "GitHub profile"),
     total ? el("div", { class: "raster", role: "img", "aria-label": all.map(([g, n]) => `${g} ${share(n, total)}`).join(", ") }, ...marks) : null,
     total ? legend : null,
-    total ? el("p", { class: "note" }, `${plural(total, "line")} of code in my public commits, team projects included. Each mark is ${perMark === 1 ? "one line" : `about ${num.format(perMark)} lines`}. Choose a language to see where I used it.`) : null));
+    total ? el("p", { class: "note" }, `${plural(total, "line")} of code in my commits, including team${data.projects.some((p) => p.private && sum(p.languages)) ? " and private" : ""} projects. Each mark is ${perMark === 1 ? "one line" : `about ${num.format(perMark)} lines`}. Choose a language to see where I used it.`) : null));
 
   const order = [...new Set([...data.categoryOrder, ...data.projects.map((p) => p.category).sort()])];
   const last = "Other projects";
@@ -92,23 +92,30 @@ function render(data) {
 
   function projectRow(p) {
     const lines = sum(p.languages), mix = grouped(p.languages);
-    const facts = [lines ? plural(lines, "line") : null, plural(p.commits, "commit"), p.last ? `latest in ${monthName(p.last.slice(0, 7), "long")}` : null, p.stars ? plural(p.stars, "star") : null];
+    const facts = [lines ? plural(lines, "line") : null, p.private ? null : plural(p.commits, "commit"), p.last ? `latest in ${monthName(p.last.slice(0, 7), "long")}` : null, p.stars ? plural(p.stars, "star") : null];
     const text = [
       el("h3", {}, p.title),
       p.description ? el("p", {}, p.description) : null,
       p.credit ? el("p", { class: "credit" }, p.credit) : null,
       el("div", { class: "links" },
         safe(p.demo) ? el("a", { href: p.demo }, "Open live version") : null,
-        safe(p.url) ? el("a", { href: p.url }, "View the code") : null)];
-    const code = el("div", { class: "mix" },
+        safe(p.url) ? el("a", { href: p.url }, "View the code") : null,
+        p.private ? el("span", { class: "private" }, "Code is private") : null)];
+    const code = p.private && !lines ? null : el("div", { class: "mix" },
       lines ? el("div", { class: "strip", "aria-hidden": "true" }, ...segments(mix, lines)) : null,
       el("p", {}, lines ? mix.map(([g, n]) => `${g} ${share(n, lines)}`).join(", ") : "No code lines counted"),
       el("p", { class: "meta" }, facts.filter(Boolean).join(", ")));
     const row = p.images?.length
-      ? el("article", { class: "project featured" }, gallery(p.images), el("div", {}, ...text, code))
+      ? el("article", { class: "project featured" }, p.layout === "phone" ? phones(p.images) : gallery(p.images), el("div", {}, ...text, code))
       : el("article", { class: "project" }, el("div", {}, ...text), code);
     row.dataset.groups = JSON.stringify(mix.map(([g]) => g));
     return row;
+  }
+
+  // Phone screenshots stay whole and sit side by side; extra ones scroll.
+  function phones(images) {
+    return el("div", { class: "phones", tabindex: "0", role: "group", "aria-label": "App screenshots" },
+      ...images.map((im) => el("img", { src: im.src, alt: im.alt || "", loading: "lazy" })));
   }
 
   function gallery(images) {
@@ -140,7 +147,7 @@ function render(data) {
   const commits = data.projects.reduce((a, p) => a + p.commits, 0);
   const footer = el("footer", { class: "wrap" },
     el("details", {}, el("summary", {}, "How the code is counted"),
-      el("p", {}, `Lines I added in ${plural(commits, "commit")} on the main branch of each public project. On team projects this can include teammates' work that I committed. Installed packages, generated files, data and documentation are left out.`),
+      el("p", {}, `Lines I added in ${plural(commits, "commit")} on the main branch of each public project. On team projects this can include teammates' work that I committed. Installed packages, generated files, data and documentation are left out.${data.projects.some((p) => p.private && sum(p.languages)) ? " Totals for private projects are entered by hand and don't update daily." : ""}`),
       el("div", { class: "scroll" },
         table(["Language", "Lines", "Share"], ranked.map(([l, n]) => [l, num.format(n), share(n, total)])),
         activity ? table(["Month", "Commits"], keys.map((k, i) => [monthName(k), num.format(counts[i])])) : null)),
