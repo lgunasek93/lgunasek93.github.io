@@ -50,6 +50,58 @@
           "alt": "Title screen: The Minimum Wage Debate"
         }
       ]
+    },
+    "Rydr": {
+      "title": "Rydr",
+      "description": "An iPhone app that finds curvy, scenic roads and records drives on them. It pulls road shapes from OpenStreetMap and scores each one by how much it bends per kilometer, so the best roads rise to the top. Built with SwiftUI, SwiftData, MapKit and CoreMotion.",
+      "category": "iPhone apps",
+      "layout": "phone",
+      "images": [
+        {
+          "src": "images/rydr-1-road-search.webp",
+          "alt": "Map of roads colored by how twisty they are"
+        },
+        {
+          "src": "images/rydr-2-ranked-roads.webp",
+          "alt": "List of the twistiest roads nearby, ranked by score"
+        },
+        {
+          "src": "images/rydr-4-cockpit.webp",
+          "alt": "Cockpit view with speed, G-forces, distance and time"
+        },
+        {
+          "src": "images/rydr-3-road-details.webp",
+          "alt": "Details for the Mt. Lemmon route: length, twistiness and turns"
+        },
+        {
+          "src": "images/rydr-5-surprise-me.webp",
+          "alt": "Surprise Me picks a road to fit the time available"
+        }
+      ]
+    },
+    "Apex-Idle-Car-Garage": {
+      "title": "Idle Apex",
+      "description": "An idle game about building an underground car garage from a single bay. Take jobs, hire a crew, tune cars on the dyno and race them at meets. Built in SwiftUI, with all of the art drawn in code.",
+      "category": "iPhone apps",
+      "layout": "phone",
+      "images": [
+        {
+          "src": "images/idle-apex-1-garage.webp",
+          "alt": "The garage, with a purple car under a neon sign"
+        },
+        {
+          "src": "images/idle-apex-2-showroom.webp",
+          "alt": "The showroom, with cars to collect"
+        },
+        {
+          "src": "images/idle-apex-3-dyno.webp",
+          "alt": "The dyno tuning mini-game"
+        },
+        {
+          "src": "images/idle-apex-4-meets.webp",
+          "alt": "Car meets and drag tournaments to enter"
+        }
+      ]
     }
   },
   "privateProjects": [
@@ -78,66 +130,6 @@
         {
           "src": "images/digital-garden-4-people.webp",
           "alt": "The list of friends, with close friends first"
-        }
-      ]
-    },
-    {
-      "title": "Rydr",
-      "description": "An iPhone app that finds curvy, scenic roads and records drives on them. It pulls road shapes from OpenStreetMap and scores each one by how much it bends per kilometer, so the best roads rise to the top. Built with SwiftUI, SwiftData, MapKit and CoreMotion.",
-      "category": "iPhone apps",
-      "last": "2026-12-29",
-      "layout": "phone",
-      "languages": {
-        "Swift": 7836
-      },
-      "images": [
-        {
-          "src": "images/rydr-1-road-search.webp",
-          "alt": "Map of roads colored by how twisty they are"
-        },
-        {
-          "src": "images/rydr-2-ranked-roads.webp",
-          "alt": "List of the twistiest roads nearby, ranked by score"
-        },
-        {
-          "src": "images/rydr-4-cockpit.webp",
-          "alt": "Cockpit view with speed, G-forces, distance and time"
-        },
-        {
-          "src": "images/rydr-3-road-details.webp",
-          "alt": "Details for the Mt. Lemmon route: length, twistiness and turns"
-        },
-        {
-          "src": "images/rydr-5-surprise-me.webp",
-          "alt": "Surprise Me picks a road to fit the time available"
-        }
-      ]
-    },
-    {
-      "title": "Idle Apex",
-      "description": "An idle game about building an underground car garage from a single bay. Take jobs, hire a crew, tune cars on the dyno and race them at meets. Built in SwiftUI, with all of the art drawn in code.",
-      "category": "iPhone apps",
-      "last": "2026-11-11",
-      "layout": "phone",
-      "languages": {
-        "Swift": 3760
-      },
-      "images": [
-        {
-          "src": "images/idle-apex-1-garage.webp",
-          "alt": "The garage, with a purple car under a neon sign"
-        },
-        {
-          "src": "images/idle-apex-2-showroom.webp",
-          "alt": "The showroom, with cars to collect"
-        },
-        {
-          "src": "images/idle-apex-3-dyno.webp",
-          "alt": "The dyno tuning mini-game"
-        },
-        {
-          "src": "images/idle-apex-4-meets.webp",
-          "alt": "Car meets and drag tournaments to enter"
         }
       ]
     }
