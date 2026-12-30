@@ -70,6 +70,8 @@ function render(data) {
     el("li", {}, el("button", { type: "button", "aria-pressed": "false", "data-pick": g },
       el("span", { class: "key", color: color(g) }), el("b", {}, share(n, total)), g))));
   const header = el("header", {}, el("div", { class: "wrap" },
+    data.posts ? el("nav", { class: "tabs", "aria-label": "Main" },
+      el("a", { href: "/", class: "here", "aria-current": "page" }, "Projects"), el("a", { href: "/blog/" }, "Blog")) : null,
     el("h1", {}, data.name),
     data.tagline ? el("p", { class: "tagline" }, data.tagline) : null,
     el("a", { class: "profile", href: safe(data.url) || `https://github.com/${data.username}` }, "GitHub profile"),

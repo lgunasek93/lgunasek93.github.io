@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { buildBlog } from "./build-blog.mjs";
 
 const root = new URL("../", import.meta.url);
 const config = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -155,8 +156,9 @@ const data = {
   url: profile.html_url, updated: new Date().toISOString(),
   categoryOrder: Object.keys(config.categories || {}), months, projects,
 };
+data.posts = buildBlog(data.name);
 writeFileSync(new URL("site/data.json", root), JSON.stringify(data));
-console.log(`\nSaved ${projects.length} projects.`);
+console.log(`\nSaved ${projects.length} projects and ${data.posts} blog posts.`);
 if (others.size) {
   console.log("\nCommits not counted as yours. If one of these is you (or an AI tool committing for you), add its email to extraCommitEmails in config.json:");
   for (const [who, n] of [...others].sort((a, b) => b[1] - a[1]).slice(0, 20)) console.log(`  ${n} commits: ${who}`);

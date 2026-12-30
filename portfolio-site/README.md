@@ -26,6 +26,12 @@ Edit `config.json`. Saving to `main` republishes the site.
 | `includeForks` | Set to `true` to include forked repos |
 | `ignorePaths` | Extra file paths to skip, as regular expressions |
 
+## Write a blog post
+
+Add a file to `posts` named with the date and a short title, such as `2026-12-29-what-i-learned.md`. Copy `posts/_template.md` to start. The Blog tab appears once there is at least one post.
+
+Posts are written in Markdown. Put pictures in `site/images` and link to them as `/images/name.png`. Add `draft: true` at the top to keep a post off the site; the file itself is still visible in this public repo.
+
 ## How code is counted
 
 Lines added in your commits on each repo's main branch, sorted by file extension. Merge commits, installed packages, build output, minified files, data and documentation are skipped. Notebooks count code cells only.
