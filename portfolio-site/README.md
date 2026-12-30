@@ -20,7 +20,7 @@ Edit `config.json`. Saving to `main` republishes the site.
 | `name`, `tagline` | Replace the name and bio from your GitHub profile |
 | `categories` | Category names and the GitHub repo topics that put a project in each |
 | `categoryByLanguage` | Category for repos with no matching topic, by main language |
-| `projects` | Title, description, category or demo link for one repo, by repo name |
+| `projects` | Title, description, category, demo link, credit line or images for one repo, by repo name. Put image files in `site/images` |
 | `hideRepos` | Repo names to leave out |
 | `extraCommitEmails` | Other emails whose commits are yours. These are visible in a public repo |
 | `includeForks` | Set to `true` to include forked repos |

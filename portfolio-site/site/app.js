@@ -35,7 +35,7 @@ try {
 }
 
 function render(data) {
-  document.title = `${data.name}, projects`;
+  document.title = data.name;
   const totals = {};
   for (const p of data.projects) for (const [l, n] of Object.entries(p.languages)) totals[l] = (totals[l] || 0) + n;
   const ranked = Object.entries(totals).sort((a, b) => b[1] - a[1]);
@@ -56,64 +56,95 @@ function render(data) {
     return s;
   });
 
-  const commits = data.projects.reduce((a, p) => a + p.commits, 0);
-  const header = el("header", { class: "wrap" },
-    el("h1", {}, data.name),
-    data.tagline ? el("p", {}, data.tagline) : null,
-    el("p", {}, `${plural(total, "line")} of code across ${plural(data.projects.length, "public project")} on `,
-      el("a", { href: safe(data.url) || `https://github.com/${data.username}` }, "GitHub"), "."));
-
-  const legend = el("ul", { class: "legend wrap", "aria-label": "Show projects by language" }, ...all.map(([g, n]) =>
+  // Header: one mark per fixed number of lines, so the picture is the data.
+  const perMark = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000].find((s) => total / s <= 650) || 10000;
+  let i = 0;
+  const marks = all.flatMap(([g, n]) => Array.from({ length: Math.max(1, Math.round(n / perMark)) }, () => {
+    const m = el("i", { color: color(g), "data-group": g, "data-tip": `${g}: ${share(n, total)}, ${plural(n, "line")}` });
+    m.style.setProperty("--i", i);
+    m.style.setProperty("--gap", `${(4 + ((Math.sin(i * 12.9898 + 1) * 43758.5453) % 1 + 1) % 1 * 7).toFixed(1)}px`); // uneven spacing is only for looks
+    i++;
+    return m;
+  }));
+  const legend = el("ul", { class: "legend", "aria-label": "Show projects by language" }, ...all.map(([g, n]) =>
     el("li", {}, el("button", { type: "button", "aria-pressed": "false", "data-pick": g },
       el("span", { class: "key", color: color(g) }), el("b", {}, share(n, total)), g))));
-  const languages = total ? el("div", {},
-    el("div", { class: "band", role: "img", "aria-label": all.map(([g, n]) => `${g} ${share(n, total)}`).join(", ") }, ...segments(all, total)),
-    legend,
-    el("div", { class: "wrap" }, el("p", { class: "note" }, "Share of lines added in my own commits. Choose a language to see its projects."))) : null;
+  const header = el("header", {}, el("div", { class: "wrap" },
+    el("h1", {}, data.name),
+    data.tagline ? el("p", { class: "tagline" }, data.tagline) : null,
+    el("a", { class: "profile", href: safe(data.url) || `https://github.com/${data.username}` }, "GitHub profile"),
+    total ? el("div", { class: "raster", role: "img", "aria-label": all.map(([g, n]) => `${g} ${share(n, total)}`).join(", ") }, ...marks) : null,
+    total ? legend : null,
+    total ? el("p", { class: "note" }, `${plural(total, "line")} of code in my public commits, team projects included. Each mark is ${perMark === 1 ? "one line" : `about ${num.format(perMark)} lines`}. Choose a language to see where I used it.`) : null));
 
-  const biggest = Math.max(1, ...data.projects.map((p) => sum(p.languages)));
   const order = [...new Set([...data.categoryOrder, ...data.projects.map((p) => p.category).sort()])];
   const last = "Other projects";
   if (order.includes(last)) order.push(...order.splice(order.indexOf(last), 1));
 
   const sections = order.map((category) => {
-    const list = data.projects.filter((p) => p.category === category).sort((a, b) => String(b.last || "").localeCompare(String(a.last || "")));
+    const list = data.projects.filter((p) => p.category === category)
+      .sort((a, b) => (b.images?.length > 0) - (a.images?.length > 0) || String(b.last || "").localeCompare(String(a.last || "")));
     if (!list.length) return null;
-    return el("section", { class: "wrap" }, el("h2", {}, category), ...list.map((p) => {
-      const lines = sum(p.languages), mix = grouped(p.languages);
-      const strip = lines ? el("div", { class: "strip", "aria-hidden": "true" }, ...segments(mix, lines)) : null;
-      if (strip) strip.style.width = `${Math.max(3, (lines / biggest) * 100)}%`;
-      const facts = [plural(p.commits, "commit"), p.last ? `latest in ${monthName(p.last.slice(0, 7), "long")}` : null, p.stars ? plural(p.stars, "star") : null];
-      const row = el("article", { class: "project" },
-        el("div", {}, el("h3", {}, el("a", { href: safe(p.url) }, p.title)),
-          p.description ? el("p", {}, p.description) : null,
-          safe(p.demo) ? el("p", {}, el("a", { href: p.demo }, "Open live version")) : null),
-        el("div", {}, strip,
-          el("p", {}, lines ? mix.map(([g, n]) => `${g} ${share(n, lines)}`).join(", ") : "No code lines counted"),
-          el("p", { class: "meta" }, [lines ? plural(lines, "line") : null, ...facts].filter(Boolean).join(", "))));
-      row.dataset.groups = JSON.stringify(mix.map(([g]) => g));
-      return row;
-    }));
+    return el("section", { class: "wrap" }, el("h2", {}, category), ...list.map(projectRow));
   }).filter(Boolean);
+
+  function projectRow(p) {
+    const lines = sum(p.languages), mix = grouped(p.languages);
+    const facts = [lines ? plural(lines, "line") : null, plural(p.commits, "commit"), p.last ? `latest in ${monthName(p.last.slice(0, 7), "long")}` : null, p.stars ? plural(p.stars, "star") : null];
+    const text = [
+      el("h3", {}, p.title),
+      p.description ? el("p", {}, p.description) : null,
+      p.credit ? el("p", { class: "credit" }, p.credit) : null,
+      el("div", { class: "links" },
+        safe(p.demo) ? el("a", { href: p.demo }, "Open live version") : null,
+        safe(p.url) ? el("a", { href: p.url }, "View the code") : null)];
+    const code = el("div", { class: "mix" },
+      lines ? el("div", { class: "strip", "aria-hidden": "true" }, ...segments(mix, lines)) : null,
+      el("p", {}, lines ? mix.map(([g, n]) => `${g} ${share(n, lines)}`).join(", ") : "No code lines counted"),
+      el("p", { class: "meta" }, facts.filter(Boolean).join(", ")));
+    const row = p.images?.length
+      ? el("article", { class: "project featured" }, gallery(p.images), el("div", {}, ...text, code))
+      : el("article", { class: "project" }, el("div", {}, ...text), code);
+    row.dataset.groups = JSON.stringify(mix.map(([g]) => g));
+    return row;
+  }
+
+  function gallery(images) {
+    const main = el("img", { class: "shot", src: images[0].src, alt: images[0].alt || "", width: 1600, height: 1000 });
+    const thumbs = images.length > 1 ? el("div", { class: "thumbs" }, ...images.map((im, n) => {
+      const b = el("button", { type: "button", "aria-pressed": String(n === 0), "aria-label": `Show picture: ${im.alt || n + 1}` },
+        el("img", { src: im.small || im.src, alt: "", loading: "lazy", width: 400, height: 250 }));
+      b.addEventListener("click", () => {
+        main.src = im.src; main.alt = im.alt || "";
+        for (const o of thumbs.children) o.setAttribute("aria-pressed", String(o === b));
+      });
+      return b;
+    })) : null;
+    return el("figure", {}, main, thumbs);
+  }
 
   // Commits for the last 24 months
   const now = new Date(data.updated), keys = [];
   for (let i = 23; i >= 0; i--) keys.push(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)).toISOString().slice(0, 7));
   const counts = keys.map((k) => data.months[k] || 0), peak = Math.max(...counts);
-  const activity = peak ? el("section", { class: "wrap" }, el("h2", {}, "Commits by month"),
-    el("div", { class: "months", role: "img", "aria-label": `Commits by month, highest ${peak}. The table below has every value.` }, ...keys.map((k, i) => {
+  // With only a month or two of history the chart says nothing, so it waits for three.
+  const activity = counts.filter(Boolean).length >= 3 ? el("section", { class: "wrap" }, el("h2", {}, "Commits by month"),
+    el("div", { class: "months", role: "img", "aria-label": `Commits by month, highest ${peak}. The table at the end of the page has every value.` }, ...keys.map((k, i) => {
       const bar = el("i"); bar.style.height = `${(counts[i] / peak) * 100}%`;
       return el("span", { "data-tip": `${monthName(k)}: ${plural(counts[i], "commit")}` }, bar);
     })),
-    el("div", { class: "ends" }, el("span", {}, monthName(keys[0])), el("span", {}, `Busiest month: ${plural(peak, "commit")}`), el("span", {}, monthName(keys.at(-1)))),
-    el("details", {}, el("summary", {}, "Show the numbers"), el("div", { class: "scroll" },
-      table(["Month", "Commits"], keys.map((k, i) => [monthName(k), num.format(counts[i])])),
-      table(["Language", "Lines", "Share"], ranked.map(([l, n]) => [l, num.format(n), share(n, total)]))))) : null;
+    el("div", { class: "ends" }, el("span", {}, monthName(keys[0])), el("span", {}, `Busiest month: ${plural(peak, "commit")}`), el("span", {}, monthName(keys.at(-1))))) : null;
 
-  const footer = el("footer", { class: "wrap" }, el("p", {},
-    `Updated ${new Date(data.updated).toLocaleDateString("en-US", { dateStyle: "long" })}. Counts ${plural(commits, "commit")} on each project's main branch. Installed packages, generated files, data and documentation are left out.`));
+  const commits = data.projects.reduce((a, p) => a + p.commits, 0);
+  const footer = el("footer", { class: "wrap" },
+    el("details", {}, el("summary", {}, "How the code is counted"),
+      el("p", {}, `Lines I added in ${plural(commits, "commit")} on the main branch of each public project. On team projects this can include teammates' work that I committed. Installed packages, generated files, data and documentation are left out.`),
+      el("div", { class: "scroll" },
+        table(["Language", "Lines", "Share"], ranked.map(([l, n]) => [l, num.format(n), share(n, total)])),
+        activity ? table(["Month", "Commits"], keys.map((k, i) => [monthName(k), num.format(counts[i])])) : null)),
+    el("p", {}, `Updated ${new Date(data.updated).toLocaleDateString("en-US", { dateStyle: "long" })}`));
 
-  page.replaceChildren(...[header, languages, ...sections, activity, footer].filter(Boolean));
+  page.replaceChildren(header, el("main", {}, ...sections, activity ?? ""), footer);
 
   let picked = null;
   legend.addEventListener("click", (e) => {

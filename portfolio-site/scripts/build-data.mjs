@@ -144,6 +144,7 @@ for (const repo of repos) {
   projects.push({
     title: custom.title || repo.name, url: repo.html_url, demo: custom.demo || repo.homepage || "",
     description: custom.description || repo.description || "", stars: repo.stargazers_count || 0,
+    credit: custom.credit || "", images: custom.images || [],
     category: categoryOf(repo, languages), commits, last, languages,
   });
   console.log(`${repo.name}: ${commits} of your commits, ${Object.values(languages).reduce((a, b) => a + b, 0)} lines`);

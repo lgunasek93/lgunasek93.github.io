@@ -23,11 +23,33 @@
     "Shell": "Tools and scripts"
   },
   "projects": {
-    "example-repo-name": {
-      "title": "A nicer title",
-      "description": "Replaces the description from GitHub",
-      "category": "Web",
-      "demo": "https://example.com"
+    "DataVisualizationProject": {
+      "title": "The Minimum Wage Debate",
+      "description": "An interactive scrolling story about the minimum wage, covering poverty, benefit cliffs, automation risk and business costs. Built with React, D3 and GSAP.",
+      "category": "Data visualization",
+      "credit": "Made with five teammates for CSE 578, Data Visualization, at Arizona State University in fall 2025.",
+      "images": [
+        {
+          "src": "images/minimum-wage-poverty-map.webp",
+          "small": "images/minimum-wage-poverty-map-small.webp",
+          "alt": "Map of the United States shaded by change in poverty rate"
+        },
+        {
+          "src": "images/minimum-wage-purchasing-power.webp",
+          "small": "images/minimum-wage-purchasing-power-small.webp",
+          "alt": "Line chart of the federal minimum wage since 1938, in nominal and 2025 dollars"
+        },
+        {
+          "src": "images/minimum-wage-automation.webp",
+          "small": "images/minimum-wage-automation-small.webp",
+          "alt": "Bubble chart of job categories colored by automation risk"
+        },
+        {
+          "src": "images/minimum-wage-title.webp",
+          "small": "images/minimum-wage-title-small.webp",
+          "alt": "Title screen: The Minimum Wage Debate"
+        }
+      ]
     }
   },
   "ignorePaths": []
