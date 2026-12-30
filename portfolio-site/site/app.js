@@ -77,7 +77,7 @@ function render(data) {
     el("a", { class: "profile", href: safe(data.url) || `https://github.com/${data.username}` }, "GitHub profile"),
     total ? el("div", { class: "raster", role: "img", "aria-label": all.map(([g, n]) => `${g} ${share(n, total)}`).join(", ") }, ...marks) : null,
     total ? legend : null,
-    total ? el("p", { class: "note" }, `${plural(total, "line")} of code in my commits, including team${data.projects.some((p) => p.private && sum(p.languages)) ? " and private" : ""} projects. Each mark is ${perMark === 1 ? "one line" : `about ${num.format(perMark)} lines`}. Choose a language to see where I used it.`) : null));
+    total ? el("p", { class: "note" }, `${plural(total, "line")} of code across my projects, including team${data.projects.some((p) => p.private && sum(p.languages)) ? " and private" : ""} ones. Each mark is ${perMark === 1 ? "one line" : `about ${num.format(perMark)} lines`}. Choose a language to see where I used it.`) : null));
 
   const order = [...new Set([...data.categoryOrder, ...data.projects.map((p) => p.category).sort()])];
   const last = "Other projects";

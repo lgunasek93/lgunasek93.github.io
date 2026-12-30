@@ -130,5 +130,5 @@ header:has(.tabs) { padding-top: 1.5rem; }
 
 /* Phone screenshots and private projects */
 .phones { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x proximity; }
-.phones img { flex: 0 0 calc((100% - 2rem) / 3); min-width: 9.5rem; width: 0; height: auto; align-self: flex-start; border: 1px solid var(--rule); border-radius: 1.4rem; scroll-snap-align: start; }
+.phones img { flex: 0 0 calc((100% - 3rem) / 3.3); min-width: 9.5rem; width: 0; height: auto; align-self: flex-start; border: 1px solid var(--rule); border-radius: 1.4rem; scroll-snap-align: start; }
 .private { color: var(--quiet); font-weight: 400; }
